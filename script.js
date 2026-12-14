@@ -34,6 +34,7 @@ course.addEventListener("change", function () {
 // تأكيد الطلب
 document.getElementById("checkoutForm")
 .addEventListener("submit", function(event) {
+    
 
     event.preventDefault();
 
@@ -51,6 +52,7 @@ document.getElementById("checkoutForm")
         course: selectedCourse,
         price: price
     };
+
 
     // حفظ الطلب في المتصفح
     localStorage.setItem(
