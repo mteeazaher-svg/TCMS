@@ -47,7 +47,7 @@ document.getElementById("checkoutForm")
         document.getElementById("message").textContent =
             "Please select a course.";
         return;
-    }
+    } 
 
     let order = {
         name: name,
