@@ -3,7 +3,9 @@
 const prices = {
     "Artificial Intelligence": 299,
     "Computer Science": 299,
+
     "Design": 299
+    
 };
 
 // Get page elements
@@ -15,7 +17,10 @@ course.addEventListener("change", function () {
 
     let selectedCourse = course.value;
 
+
     let price = prices[selectedCourse] || 0;
+
+
 
     totalPrice.value = price + " $";
 
@@ -48,6 +53,7 @@ document.getElementById("checkoutForm")
             "Please select a course.";
         return;
     } 
+
 
     let order = {
         name: name,
