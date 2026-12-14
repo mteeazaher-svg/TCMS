@@ -1,17 +1,16 @@
 
-// أسعار الكورسات
+// Course prices
 const prices = {
-    HTML: 20,
-    CSS: 25,
-    JavaScript: 40,
-    "C++": 35
+    "Artificial Intelligence": 299,
+    "Computer Science": 299,
+    "Design": 299
 };
 
-// تحديد عناصر الصفحة
+// Get page elements
 const course = document.getElementById("course");
 const totalPrice = document.getElementById("totalPrice");
 
-// تغيير السعر عند اختيار الكورس
+// Update price when selecting a course
 course.addEventListener("change", function () {
 
     let selectedCourse = course.value;
@@ -21,7 +20,7 @@ course.addEventListener("change", function () {
     totalPrice.value = price + " $";
 
     document.getElementById("summaryCourse").textContent =
-        selectedCourse || "لم يتم الاختيار";
+        selectedCourse || "Not Selected";
 
     document.getElementById("summaryPrice").textContent =
         price + " $";
@@ -31,10 +30,9 @@ course.addEventListener("change", function () {
 
 });
 
-// تأكيد الطلب
+// Confirm order
 document.getElementById("checkoutForm")
 .addEventListener("submit", function(event) {
-    
 
     event.preventDefault();
 
@@ -45,6 +43,12 @@ document.getElementById("checkoutForm")
     let selectedCourse = course.value;
     let price = prices[selectedCourse];
 
+    if (!price) {
+        document.getElementById("message").textContent =
+            "Please select a course.";
+        return;
+    }
+
     let order = {
         name: name,
         email: email,
@@ -53,15 +57,14 @@ document.getElementById("checkoutForm")
         price: price
     };
 
-
-    // حفظ الطلب في المتصفح
+    // Save order in browser
     localStorage.setItem(
         "studentOrder",
         JSON.stringify(order)
     );
 
-    // إظهار رسالة النجاح
+    // Show success message
     document.getElementById("message").textContent =
-        "تم تأكيد طلبك بنجاح، شكراً لك!";
+        "Your order has been confirmed successfully. Thank you!";
 
 });
